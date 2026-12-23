@@ -9,7 +9,7 @@ Con esto, GitHub Copilot puede trabajar con Desk desde VS Code:
 Sigue la metodología de 2027. Son dos piezas:
 
 1. **El servidor MCP `desk` en tu VS Code.** Se hace una vez por persona, con tu propia clave.
-2. **Las instrucciones y los prompts en cada repo.** Se hace una vez por repo y se sube a GitHub para todo el equipo.
+2. **Las instrucciones y las skills en cada repo.** Se hace una vez por repo y se sube a GitHub para todo el equipo.
 
 Desk solo responde desde las IPs autorizadas de la oficina.
 
@@ -54,13 +54,14 @@ node flujo-desk/instalar-en-repo.mjs ../monitoring-control ../marketplace2
 Para cada repo:
 - Reconoce el proyecto de Desk por el nombre del remoto `origin`, según `proyectos.tsv`. Si el repo no está en la lista, añádelo o usa `--proyecto=<id>`.
 - Añade o actualiza la sección «Flujo de trabajo con Desk» en `.github/copilot-instructions.md`. Va entre marcas `desk:inicio` y `desk:fin`, sin tocar el resto del archivo.
-- Crea los prompts `.github/prompts/{empezar,ticket,revision,cerrar,imputar}.prompt.md`. No pisa un prompt con el mismo nombre que no haya generado él.
+- Crea las skills de agente `.github/skills/{empezar,ticket,revision,cerrar,imputar}/SKILL.md`, que se lanzan con `/empezar`, `/revision`… en el chat de Copilot. Solo se usan cuando las pides (`disable-model-invocation: true`). No pisa una skill con el mismo nombre que no haya generado él.
+- Borra los prompts `.github/prompts/*.prompt.md` que generaron versiones anteriores; los demás prompts no los toca.
 - Copia `coste-ia.mjs` a `.github/desk/coste-ia.mjs`, para medir el uso de IA de cada ticket.
 - Añade una línea en `AGENTS.md` o `CLAUDE.md`, si existen.
 
 No hace commit: revisa el diff y súbelo con el comando que te propone, con el mensaje `docs: flujo de trabajo con Desk refs #0`.
 
-Para cambiar las reglas, edita `plantillas/` en este repo y vuelve a ejecutar el script en cada repo: reemplaza la sección y los prompts que generó antes.
+Para cambiar las reglas, edita `plantillas/` en este repo y vuelve a ejecutar el script en cada repo: reemplaza la sección y las skills que generó antes.
 
 ## Uso diario en VS Code (chat de Copilot, modo Agent)
 
