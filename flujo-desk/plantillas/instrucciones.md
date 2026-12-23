@@ -15,7 +15,11 @@ Desk es nuestro Redmine (https://desk.pylondata.es). Desde VS Code se usa con el
 - **Pedir revisión:** estado REVIEW y nota con el enlace al PR.
 - **Cerrar tras fusionar:** estado DONE y nota con resumen, PR y despliegue.
 - **Tiempo:** al pasar a REVIEW y al cerrar, propón una imputación y pregunta antes de crearla con `log_time`. Calcula desde la nota «Inicio de trabajo» o desde la última imputación del ticket (`list_time_entries`), sin contar pausas de más de 90 minutos entre commits. Actividades: Development, Design, Soporte, Revisión de código, Despliegue/Infra, Documentación, Reunión. Imputar nunca es obligatorio: si te dicen que no, sigue.
-- **Tickets de Support:** si el ticket tiene padre o relación con uno del proyecto Support, al cerrarlo añade en ese ticket una nota **privada** para Atención al cliente con el resumen de la solución.
+- **Uso de IA:** al cerrar, ejecuta `node .github/desk/coste-ia.mjs <ticket> --json`. Suma las sesiones de agente de Copilot de este ordenador ligadas al ticket (rama `<ticket>-…` o commits con `refs #<ticket>`): tokens, coste a tarifa en USD (1 crédito de Copilot = 0,01 USD) y modelos. Con el resultado:
+  - Añade al ticket una nota **privada** que empiece por «Uso de IA (<tu usuario>, Copilot):» con sesiones, tokens (entrada, caché y salida), USD y modelos con su coste.
+  - Si el proyecto tiene los campos `Coste IA (USD)`, `Tokens IA` y `Modelos IA` (`get_project_options`), actualízalos: valor actual del campo − lo de tu nota «Uso de IA» anterior en este ticket (si la hay) + el total nuevo. Así no se cuenta dos veces si el ticket se reabre, y se suma lo de cada persona. En `Modelos IA`, la lista de modelos sin repetir.
+  - Si no hay sesiones, no apuntes nada y dilo. El uso de Claude en el chat no se mide aquí.
+- **Tickets de Support:** si el ticket tiene padre o relación con uno del proyecto Support, al cerrarlo añade en ese ticket una nota para Atención al cliente con el resumen de la solución. Hazla **privada** si ese ticket lo creó el cliente por correo (autor Anonymous o descripción que empieza por «Remitente externo:»), porque el cliente lo ve.
 - **Nada de borrar:** nunca borres tickets, notas ni imputaciones.
 - **Idioma:** escribe en Desk en castellano.
 

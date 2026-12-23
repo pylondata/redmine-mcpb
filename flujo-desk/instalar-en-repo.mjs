@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Installs (or updates) the Desk workflow in one or more repos:
 // the "Flujo de trabajo con Desk" section of .github/copilot-instructions.md and the
-// /empezar, /ticket, /revision, /cerrar and /imputar prompts in .github/prompts/.
+// /empezar, /ticket, /revision, /cerrar and /imputar prompts in .github/prompts/,
+// and the AI cost script in .github/desk/coste-ia.mjs.
 // It never commits or pushes: it only writes files and says what changed.
 //
 //   node flujo-desk/instalar-en-repo.mjs [--comprobar] [--proyecto=<id>] <repo> [<repo>...]
@@ -14,6 +15,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const START = "<!-- desk:inicio";
 const END = "<!-- desk:fin -->";
 const PROMPT_MARK = "<!-- desk:prompt";
+const COST_MARK = "AI usage and cost of one Desk ticket";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--comprobar");
@@ -90,7 +92,14 @@ for (const repo of repos) {
     write(target, fill(readFileSync(path.join(promptsDir, f), "utf8"), p), changes);
   }
 
-  // 3. A pointer from AGENTS.md / CLAUDE.md, if they exist.
+  // 3. AI cost script, copied so every person runs the same version from the repo.
+  const costTarget = path.join(dir, ".github", "desk", "coste-ia.mjs");
+  const costSrc = readFileSync(path.join(HERE, "coste-ia.mjs"), "utf8");
+  if (existsSync(costTarget) && !readFileSync(costTarget, "utf8").includes(COST_MARK)) {
+    skipped.push(`${costTarget} ya existe y no lo generó este script: no se toca`);
+  } else write(costTarget, costSrc, changes);
+
+  // 4. A pointer from AGENTS.md / CLAUDE.md, if they exist.
   for (const f of ["AGENTS.md", "CLAUDE.md"]) {
     const file = path.join(dir, f);
     if (!existsSync(file)) continue;
