@@ -17,6 +17,7 @@ Everything the server says (tool titles and descriptions, parameter descriptions
 - `manifest.json`: extension metadata, install form, and **the single source of the version** (injected as `__VERSION__` at build time)
 - `scripts/build.mjs`: esbuild bundle to a single `server/index.mjs`; the `.mcpb` has no `node_modules`
 - `.mcpbignore`: files excluded from the package; update it when adding files that shouldn't ship
+- `flujo-desk/`: not part of the extension. Scripts and templates that set up the `desk` MCP server in VS Code (`configurar-vscode.mjs`) and install the Desk workflow (Copilot instructions and prompts) in each repo (`instalar-en-repo.mjs`, `plantillas/`, `proyectos.tsv`). Templates use `{{PROYECTO}}`, `{{IDENTIFICADOR}}` and `{{ID}}`; generated content is delimited by `desk:inicio` / `desk:fin` and `desk:prompt` markers so reinstalling replaces it.
 
 ## Releasing
 

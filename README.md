@@ -20,6 +20,10 @@ Prueba: abre un chat nuevo y pide *"Lista mis tickets abiertos de Redmine"*.
 > - Desk solo acepta conexiones desde las IPs autorizadas: usa la extensión desde el ordenador de la oficina.
 > - Para actualizar, instala el nuevo `redmine.mcpb` igual que la primera vez. La configuración se mantiene.
 
+## VS Code y GitHub Copilot
+
+Para usar Desk desde Copilot en VS Code y tener el flujo de trabajo de tickets en cada repo, sigue [flujo-desk/README.md](flujo-desk/README.md).
+
 ## Qué puedes pedir
 
 - "Enséñame mis tickets abiertos del proyecto Support"

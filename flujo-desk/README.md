@@ -1,0 +1,72 @@
+# Flujo de trabajo con Desk en VS Code
+
+Con esto, GitHub Copilot puede trabajar con Desk desde VS Code:
+- crea tickets;
+- los mueve a DOING, REVIEW y DONE;
+- prepara la rama y el PR;
+- propone las horas.
+
+Sigue la metodología de 2027. Son dos piezas:
+
+1. **El servidor MCP `desk` en tu VS Code.** Se hace una vez por persona, con tu propia clave.
+2. **Las instrucciones y los prompts en cada repo.** Se hace una vez por repo y se sube a GitHub para todo el equipo.
+
+Desk solo responde desde las IPs autorizadas de la oficina.
+
+## 1. Configurar VS Code (cada persona, unos 5 minutos)
+
+Requisitos: Node.js 20.11 o posterior (`node -v`) y git.
+
+```bash
+cd ~/Repositorios
+git clone https://github.com/pylondata/redmine-mcpb.git   # si aún no lo tienes
+cd redmine-mcpb
+node flujo-desk/configurar-vscode.mjs
+```
+
+El script:
+- construye el servidor;
+- añade la entrada `desk` a tu `mcp.json` de usuario de VS Code, con copia de seguridad.
+
+No escribe tu clave en ningún archivo: VS Code te la pide la primera vez y la guarda cifrada. La clave está en Desk → Mi cuenta → Clave de acceso a la API → Mostrar.
+
+Después, en VS Code:
+1. Abre el chat de Copilot en modo **Agent** y comprueba en **Herramientas** que aparece `desk`.
+2. Prueba: «¿Qué tickets tengo asignados en Desk?».
+
+Opciones del script:
+- `--comprobar`: enseña lo que haría sin cambiar nada.
+- `--forzar`: sustituye un servidor `desk` anterior, por ejemplo el de `@onozaty/redmine-mcp-server`.
+- `--insiders`: para VS Code Insiders.
+
+Si cambias de versión de Node con nvm, vuelve a ejecutarlo con `--forzar`.
+
+**Actualizar el servidor:** desde la carpeta `redmine-mcpb`, ejecuta `git pull && npm ci --ignore-scripts && npm run build` y reinicia el servidor en VS Code.
+
+## 2. Instalar el flujo en un repo (una vez por repo)
+
+```bash
+cd ~/Repositorios/redmine-mcpb
+node flujo-desk/instalar-en-repo.mjs --comprobar ../monitoring-control ../marketplace2   # ver qué cambia
+node flujo-desk/instalar-en-repo.mjs ../monitoring-control ../marketplace2
+```
+
+Para cada repo:
+- Reconoce el proyecto de Desk por el nombre del remoto `origin`, según `proyectos.tsv`. Si el repo no está en la lista, añádelo o usa `--proyecto=<id>`.
+- Añade o actualiza la sección «Flujo de trabajo con Desk» en `.github/copilot-instructions.md`. Va entre marcas `desk:inicio` y `desk:fin`, sin tocar el resto del archivo.
+- Crea los prompts `.github/prompts/{empezar,ticket,revision,cerrar,imputar}.prompt.md`. No pisa un prompt con el mismo nombre que no haya generado él.
+- Añade una línea en `AGENTS.md` o `CLAUDE.md`, si existen.
+
+No hace commit: revisa el diff y súbelo con el comando que te propone, con el mensaje `docs: flujo de trabajo con Desk refs #0`.
+
+Para cambiar las reglas, edita `plantillas/` en este repo y vuelve a ejecutar el script en cada repo: reemplaza la sección y los prompts que generó antes.
+
+## Uso diario en VS Code (chat de Copilot, modo Agent)
+
+| Comando | Qué hace |
+|---|---|
+| `/empezar 1523` o `/empezar arreglar el filtro de fechas` | Ticket a DOING, asignado a ti, y rama `1523-...` |
+| `/ticket ...` | Crea un ticket sin empezarlo; si viene de Support, lo enlaza y bloquea el de Support |
+| `/revision` | Revisa los `refs #`, sube la rama, prepara el PR, pasa a REVIEW y propone horas |
+| `/cerrar` | Tras fusionar: DONE con nota de cierre, horas y aviso en el ticket de Support |
+| `/imputar` | Imputa horas al ticket de la rama |

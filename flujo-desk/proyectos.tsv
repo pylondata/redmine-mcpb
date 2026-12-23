@@ -1,0 +1,26 @@
+repo	proyecto	identificador	id
+monitoring-control	Centro de control	centro-de-control	31
+marketplace	Plataforma	plataforma	10
+monitoring-api	Monitoring API	monitoring-api	16
+provision-ansible	Provision Ansible	provision-ansible	5
+calc-engine-refactor	Calc engine	calc-engine	32
+jaspel	Jaspel	jaspel	33
+invoice-data-extract	Invoice Data Extract	invoice-data-extract	17
+local-datadis	Local Datadis	local-datadis	13
+local-cnmc	Local CNMC	local-cnmc	3
+fetch-prices	Fetch prices	fetch-prices	20
+fetch_ftp_external	External FTP	external-ftp	25
+monitoring-app-backend	Monitoring App Backend	monitoring-app-backend	14
+monitoring-app-frontend	Monitoring App Frontend	monitoring-app-frontend	36
+monitoring-mongodb-client	Monitoring MongoDB client	monitoring-mongodb-client	35
+monitoring-bots-generic	Monitoring bots generic	monitoring-bots-generic	34
+monitoring-bots-sentinel	Monitoring bot Sentinel	monitoring-bot-sentinel	23
+monitoring-bots-solis	Monitoring bot Solis	monitoring-bot-solis	29
+monitoring-bots-twinmeter	Monitoring bot Twinmeter	monitoring-bot-twinmeter	30
+monitoring-bots-huawei	Monitoring bot huawei	monitoring-bot-huawei	24
+monitoring-bots-huawei-scraping	Monitoring bot huawei scraping	monitoring-bots-huawei-scraping	6
+monitoring-bots-fronius	Monitoring bot fronius	monitoring-bot-fronius	27
+dsobot-rallf	Dso bots	dso-bots	8
+appium-bots	Appium bots	appium-bots	11
+solar-data	Solar data	solar-data	37
+leads-neuro360-activecampaign	Leads Neuro360 ActiveCampaign	leads-neuro360-activecampaign	38

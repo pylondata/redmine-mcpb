@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 
 const CJK = /[\u3000-\u303f\u3400-\u9fff\uf900-\ufaff\uff00-\uffef]/;
-const ROOTS = ["src", "scripts", ".github", "manifest.json", "package.json", "README.md", "CLAUDE.md"];
+const ROOTS = ["src", "scripts", ".github", "flujo-desk", "manifest.json", "package.json", "README.md", "CLAUDE.md"];
 
 const files = [];
 const walk = (p) => {
