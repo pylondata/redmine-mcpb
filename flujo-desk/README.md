@@ -55,6 +55,7 @@ Para cada repo:
 - Reconoce el proyecto de Desk por el nombre del remoto `origin`, según `proyectos.tsv`. Si el repo no está en la lista, añádelo o usa `--proyecto=<id>`.
 - Añade o actualiza la sección «Flujo de trabajo con Desk» en `.github/copilot-instructions.md`. Va entre marcas `desk:inicio` y `desk:fin`, sin tocar el resto del archivo.
 - Crea los prompts `.github/prompts/{empezar,ticket,revision,cerrar,imputar}.prompt.md`. No pisa un prompt con el mismo nombre que no haya generado él.
+- Copia `coste-ia.mjs` a `.github/desk/coste-ia.mjs`, para medir el uso de IA de cada ticket.
 - Añade una línea en `AGENTS.md` o `CLAUDE.md`, si existen.
 
 No hace commit: revisa el diff y súbelo con el comando que te propone, con el mensaje `docs: flujo de trabajo con Desk refs #0`.
@@ -67,6 +68,18 @@ Para cambiar las reglas, edita `plantillas/` en este repo y vuelve a ejecutar el
 |---|---|
 | `/empezar 1523` o `/empezar arreglar el filtro de fechas` | Ticket a DOING, asignado a ti, y rama `1523-...` |
 | `/ticket ...` | Crea un ticket sin empezarlo; si viene de Support, lo enlaza y bloquea el de Support |
-| `/revision` | Revisa los `refs #`, sube la rama, prepara el PR, pasa a REVIEW y propone horas |
-| `/cerrar` | Tras fusionar: DONE con nota de cierre, horas y aviso en el ticket de Support |
+| `/revision` | Revisa los `refs #`, sube la rama, prepara el PR, pasa a REVIEW, enseña el uso de IA y propone horas |
+| `/cerrar` | Tras fusionar: DONE con nota de cierre, uso de IA, horas y aviso en el ticket de Support |
 | `/imputar` | Imputa horas al ticket de la rama |
+
+## Uso de IA por ticket
+
+`coste-ia.mjs` lee las sesiones de agente de Copilot guardadas en `~/.copilot/session-state` de cada ordenador y suma las del ticket: las de la rama `<ticket>-…` y las que hicieron commits con `refs #<ticket>`. Una sesión que trabajó en varios tickets se reparte según sus commits. Da tokens (entrada, caché leída, caché escrita y salida), créditos de Copilot, su coste a tarifa en USD (1 crédito = 0,01 USD) y los modelos. Solo lee; no envía nada.
+
+```bash
+node .github/desk/coste-ia.mjs 1523          # resumen
+node .github/desk/coste-ia.mjs 1523 --json   # para el agente
+```
+
+`/cerrar` lo ejecuta y apunta el resultado en el ticket: una nota privada «Uso de IA (persona, Copilot)» y, si existen en Desk, los campos `Coste IA (USD)` (decimal), `Tokens IA` (entero) y `Modelos IA` (texto). Esos campos los crea un administrador de Desk en Administración › Campos personalizados › Peticiones, para todos los proyectos y tipos, sin obligatorio. No mide el uso de Claude en el chat.
+
