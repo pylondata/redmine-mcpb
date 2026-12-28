@@ -75,7 +75,7 @@ Para cambiar las reglas, edita `plantillas/` en este repo y vuelve a ejecutar el
 
 ## Uso de IA por ticket
 
-`coste-ia.mjs` lee las sesiones de agente de Copilot guardadas en `~/.copilot/session-state` de cada ordenador y suma las del ticket: las de la rama `<ticket>-…` y las que hicieron commits con `refs #<ticket>`. Una sesión que trabajó en varios tickets se reparte según sus commits. Da tokens (entrada, caché leída, caché escrita y salida), créditos de Copilot, su coste a tarifa en USD (1 crédito = 0,01 USD) y los modelos. Solo lee; no envía nada.
+`coste-ia.mjs` lee las sesiones de agente de Copilot guardadas en `~/.copilot/session-state` de cada ordenador y suma lo que se gastó en el ticket. Cada sesión se parte en turnos (de un mensaje de la persona al siguiente) y un turno cuenta para el ticket cuando algo en él lo señala: `refs #<ticket>`, el enlace o una llamada a Desk de ese ticket, `/empezar <ticket>` u otro comando del flujo, la rama `<ticket>-…` o, una vez conocidos, su PR o su worktree. Un turno que señala varios tickets se reparte a partes iguales, y los turnos que no señalan ninguno no cuentan: una sesión que se usa durante semanas solo carga al ticket sus turnos. Da tokens (entrada, caché leída, caché escrita y salida), créditos de Copilot, su coste a tarifa en USD (1 crédito = 0,01 USD) y los modelos. Solo lee; no envía nada.
 
 ```bash
 node .github/desk/coste-ia.mjs 1523          # resumen
