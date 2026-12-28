@@ -5,8 +5,8 @@ Desk es nuestro Redmine (https://desk.pylondata.es). Desde VS Code se usa con el
 
 ### Reglas
 - **Ticket:** todo trabajo va ligado a un ticket de Desk. Si no lo hay, propón crearlo con `/ticket` antes de tocar código. Excepción: cambios de menos de 15 minutos sin cliente (una errata, subir una versión), con `refs #0` en el commit.
-- **Rama:** `<ticket>-<descripcion-corta>`, desde la rama principal actualizada. Ejemplo: `1523-adjuntos-tabla-mensual`.
-- **Commits:** Conventional Commits (`feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`) terminados en `refs #<ticket>`. Ejemplo: `feat(f12d): visor de adjuntos refs #1523`.
+- **Rama:** `<ticket>-<descripcion-corta>`, desde la rama principal actualizada. Ejemplo: `<ticket>-adjuntos-tabla-mensual`.
+- **Commits:** Conventional Commits (`feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `ci`) terminados en `refs #<ticket>`. Ejemplo: `feat(f12d): visor de adjuntos refs #<ticket>`.
 - **PR:** título con `[#<ticket>]`. En la descripción: enlace al ticket, resumen y qué se ha probado.
 - **Estados:** TODO, DOING, REVIEW, BLOCKED, ARCHIVED, REJECTED, DONE. Se pasan por su nombre.
 - **Tipos:** Bug, Feature, Support, Question.
